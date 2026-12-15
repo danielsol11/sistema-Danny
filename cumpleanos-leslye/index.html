@@ -31,14 +31,6 @@
     .brand-star{font:36px Georgia,serif;color:var(--accent);line-height:1}
     .music{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:30px;background:transparent;color:var(--ink);padding:10px 15px;font-size:12px;min-height:44px}
     .music[aria-pressed=true]{background:var(--wash)}
-    .song-card{display:grid;grid-template-columns:1fr minmax(240px,390px);align-items:center;gap:30px;margin:0 0 28px;padding:27px 29px;background:var(--wash-light);border:1px solid var(--line);border-radius:18px}
-    .song-card h2{font:italic 34px Georgia,serif;color:var(--accent);margin:0 0 9px;letter-spacing:-.8px}
-    .song-card p{font-size:12px;line-height:1.8;color:var(--muted);margin:0 0 12px}
-    .song-card a{font-size:11px;text-underline-offset:4px}
-    .song-frame{height:220px;min-width:200px;border-radius:13px;overflow:hidden;background:var(--wash);display:grid;place-items:center}
-    .song-frame iframe{display:block;width:100%;height:220px;border:0}
-    .song-loading{padding:24px;text-align:center;font:italic 20px Georgia,serif;color:var(--accent)}
-    @media(max-width:600px){.song-card{grid-template-columns:1fr;gap:18px;padding:24px 20px}.song-card h2{font-size:30px}.song-frame,.song-frame iframe{height:210px}}
     .hero{display:grid;grid-template-columns:1.03fr 1fr;gap:38px;align-items:center;padding:55px 0 36px;min-height:610px}
     .eyebrow{display:flex;align-items:center;gap:9px;margin:0 0 22px;font-size:10px;letter-spacing:2.4px;font-weight:700;color:var(--accent-dark)}
     .eyebrow::before{content:'';width:23px;height:1px;background:currentColor}
@@ -162,7 +154,7 @@
   <div class="shell">
     <header class="topbar">
       <div class="brand"><span class="brand-star" aria-hidden="true">✳</span> UN DÍA PARA CELEBRARTE</div>
-      <button class="music" id="music" aria-pressed="false" aria-label="Reproducir I Wanna Be Yours"><span aria-hidden="true">♫</span><span id="music-label">I Wanna Be Yours</span></button>
+      <button class="music" id="music" aria-pressed="false" aria-label="Reproducir música"><span aria-hidden="true">♫</span><span id="music-label">Activar música</span></button>
     </header>
     <main>
       <section class="hero" aria-labelledby="headline">
@@ -248,7 +240,6 @@
         </div>
         <p class="gift-sr" id="gift-result" role="status" aria-live="polite"></p>
       </section>
-      <section class="song-card" aria-label="La canción de esta sorpresa"><div><p class="eyebrow">UNA CANCIÓN PARA ESTE RATITO</p><h2>I Wanna Be Yours</h2><p>Arctic Monkeys · Para acompañar algo bonito.</p><p id="song-status" role="status" aria-live="polite">Que empiece la música… si no suena, toca el regalo o el botón ♫.</p><a href="https://www.youtube.com/watch?v=nyuo9-OjNNg" target="_blank" rel="noopener noreferrer">Escuchar en YouTube ↗</a></div><div class="song-frame"><iframe id="song-player" title="I Wanna Be Yours — Arctic Monkeys, reproductor de YouTube" data-src="https://www.youtube.com/embed/nyuo9-OjNNg?autoplay=1&amp;playsinline=1&amp;controls=1&amp;loop=1&amp;playlist=nyuo9-OjNNg&amp;enablejsapi=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></section>
       <section class="party" aria-label="Más sorpresas de cumpleaños"><div><h2>Que no se acabe lo bonito.</h2><p id="party-hint">Aquí se vale pedir otro deseo, lanzar confeti y hacer un poquito de fiesta.</p></div><div class="party-buttons"><button class="soft-button" id="confetti-button">✧ Más confeti</button><button class="soft-button" id="balloon-button">↟ Soltar globos</button><button class="soft-button" id="letter-button">♡ Tu carta</button></div></section>
     </main>
     <footer class="footer"><p id="footer-note">Hecho con cariño, especialmente para Leslye. ♡</p><button id="customize">Personalizar felicitación ↗</button></footer>
@@ -435,41 +426,79 @@
     $('#balloon-button').addEventListener('click',()=>releaseBalloons());
     $('#letter-button').addEventListener('click',()=>$('#letter').showModal());
 
-    // Reproductor oficial de YouTube. El navegador decide si permite autoplay con sonido.
-    let songPlayer=null,playerReady=false,musicOn=false,musicOptedOut=false,musicRequested=true,musicUnavailable=false,resumeSong=false;
-    function musicState(playing){musicOn=playing;$('#music').setAttribute('aria-pressed',String(playing));$('#music-label').textContent=playing?'Pausar música':'I Wanna Be Yours';$('#music').setAttribute('aria-label',playing?'Pausar I Wanna Be Yours':'Reproducir I Wanna Be Yours');}
-    function playSong(){
-      musicRequested=true;
-      if(musicUnavailable){$('#song-status').textContent='Toca el reproductor o usa el enlace de YouTube para escuchar la canción.';$('.song-card').scrollIntoView({behavior:reduced?'instant':'smooth',block:'center'});$('#song-player').focus();return;}
-      if(!playerReady)return;
-      try{songPlayer.unMute();songPlayer.playVideo();}catch{$('#song-status').textContent='Toca el reproductor para escuchar la canción.';}
+    // Tonadita instrumental original. Un único botón, sin archivos ni reproductores externos.
+    let musicAudio=null,musicOn=false,musicWanted=true,musicTimer=0,musicGeneration=0;
+    const musicVoices=new Set();
+    const originalMelody=[[72,0,1],[76,1,1],[79,2,1.5],[76,3.5,.5],[74,4,1],[77,5,1],[81,6,2],[79,8,1],[76,9,1],[74,10,1],[72,11,1],[69,12,1.5],[74,13.5,.5],[72,14,2]];
+    function updateMusicButton(){
+      $('#music').setAttribute('aria-pressed',String(musicOn));
+      $('#music').setAttribute('aria-label',musicOn?'Pausar música':'Activar música');
+      $('#music-label').textContent=musicOn?'Pausar música':'Activar música';
     }
-    function stopSong(){musicRequested=false;if(playerReady)songPlayer.pauseVideo();musicState(false);}
-    function musicFallback(){musicUnavailable=true;musicState(false);$('#music-label').textContent='Ver música';$('#music').setAttribute('aria-label','Ir al reproductor de I Wanna Be Yours');$('#song-status').textContent='Si la canción no suena aquí, toca el reproductor o usa el enlace de YouTube.';}
-    function loadSong(){
-      if(!/^https?:$/.test(location.protocol)){$('#song-status').textContent='La canción se escucha al abrir el enlace publicado. También puedes usar el enlace de YouTube.';return;}
-      const embedURL=new URL($('#song-player').dataset.src);embedURL.searchParams.set('origin',location.origin);$('#song-player').src=embedURL.href;
-      window.onYouTubeIframeAPIReady=()=>{
-        songPlayer=new YT.Player('song-player',{
-          events:{
-            onReady:event=>{playerReady=true;const iframe=event.target.getIframe();iframe.title='I Wanna Be Yours — Arctic Monkeys, reproductor de YouTube';iframe.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen');iframe.referrerPolicy='strict-origin-when-cross-origin';if(musicRequested&&!musicOptedOut&&!document.hidden)playSong();},
-            onStateChange:event=>{const playing=event.data===1;musicState(playing);if(playing){musicRequested=true;musicOptedOut=false;$('#song-status').textContent='Sonando para ti: I Wanna Be Yours ♫';}else if(event.data===2){if(!document.hidden&&!resumeSong)musicOptedOut=true;$('#song-status').textContent=musicOptedOut?'La música está en pausa. ♫':'Toca ♫ para seguir escuchando.';}},
-            onAutoplayBlocked:()=>{musicState(false);$('#song-status').textContent='Toca el regalo o ♫ para que empiece la canción.';},
-            onError:musicFallback
-          }
-        });
-      };
-      const api=document.createElement('script');api.src='https://www.youtube.com/iframe_api';api.async=true;api.dataset.songApi='true';api.onerror=musicFallback;document.head.appendChild(api);
+    function clearMusicVoices(){
+      clearTimeout(musicTimer);musicTimer=0;
+      musicVoices.forEach(voice=>{try{voice.stop();}catch{}});
+      musicVoices.clear();
     }
-    $('#music').addEventListener('click',()=>{if(musicOn){musicOptedOut=true;stopSong();}else{musicOptedOut=false;playSong();if(!playerReady&&!musicUnavailable)$('#song-status').textContent='Preparando tu canción… también puedes tocar el reproductor.';}});
-    // Un primer gesto permite iniciar el audio cuando el autoplay fue bloqueado.
-    function firstMusicGesture(event){if(event.target.closest('#music')||event.target.closest('#maker'))return;if(!musicOn&&!musicOptedOut)playSong();}
-    document.addEventListener('click',firstMusicGesture);
-    document.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&!event.target.closest('#music')&&!event.target.closest('#maker')&&!musicOn&&!musicOptedOut)playSong();});
-    document.addEventListener('visibilitychange',()=>{
-      if(document.hidden){if(frame)cancelAnimationFrame(frame);frame=0;particles=[];if(ctx)ctx.clearRect(0,0,W,H);resumeSong=musicOn&&!musicOptedOut;if(playerReady)songPlayer.pauseVideo();$('#balloons').replaceChildren();balloonTimers.forEach(clearTimeout);balloonTimers.clear();}
-      else if(resumeSong&&!musicOptedOut){resumeSong=false;playSong();}
+    function instrumentNote(hz,duration,delay=0){
+      if(!musicOn||!musicWanted||!musicAudio||musicAudio.state!=='running'||document.hidden)return;
+      const oscillator=musicAudio.createOscillator(),gain=musicAudio.createGain(),time=musicAudio.currentTime+delay;
+      oscillator.type='sine';oscillator.frequency.value=hz;
+      gain.gain.setValueAtTime(0,time);gain.gain.linearRampToValueAtTime(.055,time+.015);gain.gain.exponentialRampToValueAtTime(.001,time+duration);
+      oscillator.connect(gain);gain.connect(musicAudio.destination);
+      musicVoices.add(oscillator);
+      oscillator.onended=()=>{musicVoices.delete(oscillator);oscillator.disconnect();gain.disconnect();};
+      oscillator.start(time);oscillator.stop(time+duration+.03);
+    }
+    function scheduleOriginalMusic(request){
+      if(request!==musicGeneration||!musicOn||!musicWanted||document.hidden)return;
+      clearTimeout(musicTimer);
+      originalMelody.forEach(([note,beat,length])=>instrumentNote(440*2**((note-69)/12),length*.34,beat*.38));
+      [48,53,55,48].forEach((note,index)=>instrumentNote(440*2**((note-69)/12),1.3,index*1.52));
+      musicTimer=setTimeout(()=>scheduleOriginalMusic(request),6400);
+    }
+    async function startOriginalMusic(fromButton=false){
+      if(!musicWanted||musicOn||document.hidden)return;
+      const request=++musicGeneration;
+      try{
+        const AudioContextType=window.AudioContext||window.webkitAudioContext;
+        if(!AudioContextType){if(fromButton)toast('Este navegador no permite reproducir la tonadita.');return;}
+        if(!musicAudio||musicAudio.state==='closed')musicAudio=new AudioContextType();
+        await musicAudio.resume();
+        // Una promesa antigua nunca inicia otro loop ni revierte una pausa reciente.
+        if(request!==musicGeneration||!musicWanted||document.hidden||musicAudio.state!=='running')return;
+        clearMusicVoices();musicOn=true;updateMusicButton();scheduleOriginalMusic(request);
+      }catch{
+        if(request!==musicGeneration)return;
+        musicOn=false;updateMusicButton();
+        if(fromButton)toast('Toca el botón de música para intentarlo otra vez.');
+      }
+    }
+    function pauseOriginalMusic(manual=true){
+      ++musicGeneration;
+      if(manual)musicWanted=false;
+      musicOn=false;clearMusicVoices();updateMusicButton();
+    }
+    $('#music').addEventListener('click',()=>{
+      if(musicOn){pauseOriginalMusic();return;}
+      musicWanted=true;void startOriginalMusic(true);
     });
+    function recoverOriginalMusic(event){
+      if(event.target.closest('#music')||event.target.closest('#maker'))return;
+      if(musicWanted&&!musicOn)void startOriginalMusic();
+    }
+    document.addEventListener('click',recoverOriginalMusic);
+    document.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' ')recoverOriginalMusic(event);});
+    document.addEventListener('visibilitychange',()=>{
+      if(document.hidden){
+        pauseOriginalMusic(false);
+        if(frame)cancelAnimationFrame(frame);frame=0;particles=[];if(ctx)ctx.clearRect(0,0,W,H);
+        $('#balloons').replaceChildren();balloonTimers.forEach(clearTimeout);balloonTimers.clear();
+      }else if(musicWanted){void startOriginalMusic();}
+    });
+    updateMusicButton();
+    void startOriginalMusic();
+
 
     // Creador: funciona en GitHub Pages y como HTML descargado.
     function formConfig(){return {name:$('#maker-name').value.trim().slice(0,50)||defaults.name,message:$('#maker-message').value.trim().slice(0,2400)||defaults.message,from:$('#maker-from').value.trim().slice(0,60)};}
@@ -505,7 +534,6 @@
     readConfig();paintConfig();
     addEventListener('hashchange',()=>{readConfig();paintConfig();});
     if(new URLSearchParams(location.search).has('crear'))openMaker();
-    loadSong();
   })();
   </script>
 </body>
