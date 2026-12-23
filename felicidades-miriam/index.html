@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fbf7ef">
+  <meta name="description" content="Una sorpresa de cumpleaños para Miriam, mi amor. Una carta, flores, corazones y muchos te quiero.">
+  <meta property="og:title" content="Felicidades Miriam, mi amor 🎂">
+  <meta property="og:description" content="Para mi novia, con todo mi amor: abre tu regalo, pide un deseo y descubre cuánto te quiero.">
+  <meta property="og:type" content="website">
+  <title>Felicidades Miriam, mi amor ♡</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='85'%3E🎂%3C/text%3E%3C/svg%3E">
+  <style>
+    :root{color-scheme:light;--paper:#fbf7ef;--ink:#352a45;--muted:#756a7d;--accent:#7451a8;--accent-dark:#593786;--wash:#eae0f5;--wash-light:#f4edf9;--line:#dfd6e5;--peach:#f6bd9e}
+    *{box-sizing:border-box}
+    [hidden]{display:none!important}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:'Segoe UI',Arial,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+    body::before{content:'';position:fixed;inset:0;z-index:-1;opacity:.2;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23a68c7a' opacity='.18' filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E");pointer-events:none}
+    button,input,textarea{font:inherit}
+    button,a,input,textarea{touch-action:manipulation}
+    button{cursor:pointer}
+    button:disabled{cursor:default}
+    a{color:var(--accent-dark)}
+    button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+    button{transition:transform .2s,background .2s,box-shadow .2s}
+    button:active:not(:disabled){transform:scale(.96)}
+    .shell{width:min(1160px,calc(100% - 64px));margin:auto}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:27px 0 24px;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:11px;font-size:11px;font-weight:700;letter-spacing:2.4px}
+    .brand-star{font:36px Georgia,serif;color:var(--accent);line-height:1}
+    .music{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:30px;background:transparent;color:var(--ink);padding:10px 15px;font-size:12px;min-height:44px}
+    .music[aria-pressed=true]{background:var(--wash)}
+    .hero{display:grid;grid-template-columns:1.03fr 1fr;gap:38px;align-items:center;padding:55px 0 36px;min-height:610px}
+    .eyebrow{display:flex;align-items:center;gap:9px;margin:0 0 22px;font-size:10px;letter-spacing:2.4px;font-weight:700;color:var(--accent-dark)}
+    .eyebrow::before{content:'';width:23px;height:1px;background:currentColor}
+    h1{font:normal clamp(54px,6.3vw,83px)/1.04 Georgia,'Times New Roman',serif;letter-spacing:-3.5px;margin:0 0 23px;overflow-wrap:anywhere}
+    h1 em{font-weight:normal;color:var(--accent);letter-spacing:-3px}
+    .intro{max-width:355px;color:var(--muted);font-size:15px;line-height:1.85;margin:0 0 28px}
+    .primary{display:inline-flex;align-items:center;justify-content:center;gap:21px;min-height:53px;padding:15px 24px;border:0;border-radius:50px;background:var(--accent);color:white;font-size:13px;font-weight:600;box-shadow:0 7px 20px #7451a821}
+    .primary:hover{background:var(--accent-dark);box-shadow:0 9px 25px #7451a833;transform:translateY(-2px)}
+    .arrow{font-size:21px;font-weight:400;line-height:1}
+    .tiny-note{color:var(--muted);font-size:11px;margin:16px 0 0;display:flex;gap:7px;align-items:center}
+    .art-panel{position:relative;min-width:0;aspect-ratio:1/1.045;border-radius:48% 48% 23px 23px;background:var(--wash);display:grid;place-items:center;isolation:isolate}
+    .art-panel::before{content:'';position:absolute;inset:17px;border:1px solid #ffffffa6;border-radius:inherit;pointer-events:none}
+    .art-panel::after{content:'';position:absolute;width:62%;aspect-ratio:1;border-radius:50%;background:#fffaf2;filter:blur(50px);opacity:.55;z-index:-1;pointer-events:none}
+    .present-button{padding:0;border:0;background:transparent;width:94%;display:block;border-radius:40%;color:inherit}
+    .illustration{width:100%;height:auto;display:block;overflow:visible;filter:drop-shadow(0 20px 15px #67417c12)}
+    .present-art{transform-origin:50% 67%;animation:giftFloat 4s ease-in-out infinite}
+    .present-button:hover .present-art{animation:giftWiggle .55s ease-in-out infinite}
+    .cake-art{display:none}
+    .opened .present-art{display:none}
+    .opened .cake-art{display:block;animation:arrive .7s cubic-bezier(.2,.8,.3,1.2) both}
+    .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flicker .85s ease-in-out infinite alternate}
+    .flame.second{animation-delay:-.35s}.flame.third{animation-delay:-.65s}
+    .blown .flame{opacity:0;transition:opacity .35s;animation:none}
+    .smoke{opacity:0}.blown .smoke{animation:smoke 1.8s ease-out both}
+    .art-label{position:absolute;z-index:1;background:#fffcf2;box-shadow:0 7px 24px #694e7c0b;padding:12px 17px;border-radius:8px;font:italic 18px Georgia,serif;transform:rotate(-8deg);left:-20px;top:21%;pointer-events:none}
+    .art-label.bottom{left:auto;right:-12px;top:auto;bottom:14%;transform:rotate(8deg);font-size:16px}
+    .art-caption{position:absolute;bottom:25px;left:10%;right:10%;text-align:center;color:var(--accent-dark);font-size:10px;letter-spacing:2px;font-weight:600;pointer-events:none}
+    .sparkle{position:absolute;background:none;border:0;padding:8px;min-width:44px;min-height:44px;font:38px Georgia,serif;color:var(--accent);line-height:1;z-index:2;animation:twinkle 3s ease-in-out infinite}
+    .sparkle.one{left:11%;top:12%}.sparkle.two{right:10%;top:23%;font-size:26px;animation-delay:1s}.sparkle.three{left:8%;bottom:21%;font-size:23px;animation-delay:2s}
+    .ribbon-line{display:flex;align-items:center;gap:24px;margin:12px 0 37px;color:var(--muted);font-size:10px;letter-spacing:2px;text-align:center}
+    .ribbon-line::before,.ribbon-line::after{content:'';height:1px;flex:1;background:var(--line)}
+    .ribbon-line span{color:var(--accent);font-size:17px;margin:0 8px}
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    .party{display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;background:var(--wash-light);border:1px solid var(--line);border-radius:18px;margin:0 0 28px;padding:24px 29px}
+    .party h2{font:normal 27px Georgia,serif;margin:0 0 6px}.party p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+    .party-buttons{display:flex;gap:8px;flex-wrap:wrap}
+    .soft-button{border:1px solid #cdbedc;background:var(--paper);color:var(--accent-dark);padding:11px 16px;border-radius:24px;font-size:12px;min-height:44px}
+    .soft-button:hover{background:var(--wash)}
+    .footer{border-top:1px solid var(--line);padding:20px 0 30px;display:flex;justify-content:space-between;align-items:center;gap:18px;color:var(--muted);font-size:10px;letter-spacing:.5px}
+    .footer button{font-size:11px;background:none;border:0;padding:8px;color:var(--accent-dark);text-decoration:underline;text-underline-offset:4px;min-height:44px}
+    #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+    #balloons{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+    .balloon{position:absolute;bottom:-170px;width:70px;height:88px;border:1px solid #ffffff66;border-radius:50% 50% 47% 47%;background:radial-gradient(circle at 30% 24%,#ffffffb0 0,transparent 29%),var(--balloon-color);box-shadow:inset -9px -7px 16px #0000000d;pointer-events:auto;animation:floatUp var(--duration) linear forwards;cursor:pointer}
+    .balloon::before{content:'';position:absolute;bottom:-7px;left:29px;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:9px solid var(--balloon-color)}
+    .balloon::after{content:'';position:absolute;top:95px;left:34px;height:90px;width:1px;background:#b7a4c2}
+    #toast{position:fixed;bottom:max(25px,env(safe-area-inset-bottom));left:50%;transform:translate(-50%,15px);max-width:calc(100% - 32px);width:max-content;background:var(--ink);color:#fffdf6;padding:14px 22px;border-radius:30px;font-size:13px;text-align:center;opacity:0;pointer-events:none;z-index:70;transition:opacity .25s,transform .25s}
+    #toast.show{opacity:1;transform:translate(-50%,0)}
+    dialog{padding:0;border:1px solid var(--line);border-radius:24px;background:var(--paper);color:var(--ink);width:min(520px,calc(100% - 30px));max-height:calc(100dvh - 36px);box-shadow:0 30px 100px #352a4533;overflow:auto}
+    dialog::backdrop{background:#30233c70;backdrop-filter:blur(7px)}
+    .dialog-inner{padding:40px;position:relative}
+    .close-dialog{position:absolute;top:12px;right:12px;width:40px;height:40px;border:0;border-radius:50%;background:var(--wash-light);font-size:24px;color:var(--accent-dark)}
+    .letter-star{color:var(--accent);font-size:42px;display:block;margin-bottom:12px}
+    .dialog-inner h2{font:normal 37px Georgia,serif;letter-spacing:-1px;margin:0 0 22px;overflow-wrap:anywhere;padding-right:10px}
+    .letter-message{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.95;color:var(--muted);margin:0 0 24px}
+    .signature{font:italic 22px Georgia,serif;color:var(--accent);margin:0}
+    .maker-description{font-size:13px;color:var(--muted);line-height:1.7;margin:0 0 22px}
+    .field{display:grid;gap:7px;margin:0 0 16px;font-size:12px;font-weight:600}
+    .field input,.field textarea,#share-url{width:100%;background:#fffdf7;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--ink);font-size:16px;font-weight:400}
+    .field textarea{resize:vertical;min-height:155px;line-height:1.5}
+    .maker-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:19px}
+    .maker-actions .primary{padding:13px 20px;min-height:46px}
+    .share-area{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}
+    #share-url{font-size:12px;margin:9px 0 12px}
+    .share-help{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+    #maker-status:not(:empty){font-size:12px;line-height:1.6;padding:12px 14px;margin:16px 0 0;background:var(--wash);border-radius:10px;color:var(--accent-dark)}
+    noscript p{padding:20px;text-align:center;background:var(--wash)}
+    @keyframes giftFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+    @keyframes giftWiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-5px)}}
+    @keyframes flicker{from{transform:scale(.92,1.06) rotate(-3deg)}to{transform:scale(1.06,.94) rotate(4deg)}}
+    @keyframes smoke{0%{opacity:.5;transform:translateY(0)}100%{opacity:0;transform:translateY(-35px)}}
+    @keyframes arrive{from{opacity:0;transform:translateY(25px) scale(.85)}to{opacity:1;transform:none}}
+    @keyframes twinkle{0%,100%{transform:scale(1) rotate(0);opacity:.7}50%{transform:scale(1.15) rotate(12deg);opacity:1}}
+    @keyframes floatUp{to{transform:translate(var(--drift),calc(-100dvh - 300px)) rotate(12deg)}}
+    @media(min-width:1500px){.hero{padding-top:65px;padding-bottom:45px}}
+    @media(max-width:800px){.shell{width:calc(100% - 40px)}.hero{gap:24px;min-height:auto;padding-top:38px}h1{font-size:60px;letter-spacing:-2.8px}.art-label{font-size:15px;left:-10px}.art-label.bottom{font-size:14px;right:-7px}.intro{font-size:14px}.party{grid-template-columns:1fr}}
+    @media(max-width:600px){.shell{width:calc(100% - 36px)}.topbar{padding:16px 0}.brand{font-size:9px;letter-spacing:1.7px;gap:6px}.brand-star{font-size:29px}.music{font-size:11px;padding:8px 11px}.hero{grid-template-columns:1fr;gap:25px;padding-top:32px;text-align:center}.hero-copy{order:0}.eyebrow{justify-content:center;margin-bottom:17px;font-size:9px}h1{font-size:clamp(48px,13vw,68px);letter-spacing:-2.7px;margin-bottom:18px}h1 em{letter-spacing:-2.4px}.intro{max-width:310px;margin:0 auto 22px;font-size:13px;line-height:1.8}.tiny-note{justify-content:center;font-size:10px;margin-top:12px}.art-panel{width:min(100%,370px);margin:0 auto;aspect-ratio:1/1}.art-label{left:-5px;top:19%;font-size:16px}.art-label.bottom{right:-5px;bottom:16%;font-size:14px}.art-caption{bottom:22px;font-size:9px}.ribbon-line{font-size:8px;letter-spacing:1.3px;gap:9px;margin:0 0 29px}.ribbon-line span{margin:0 4px}.party{padding:23px 20px}.party h2{font-size:25px}.party-buttons{gap:7px}.soft-button{font-size:11px;padding:10px 13px}.footer{align-items:start;font-size:9px;gap:9px}.footer p{max-width:180px;line-height:1.7}.footer button{font-size:10px}.dialog-inner{padding:34px 24px}.dialog-inner h2{font-size:32px}.letter-message{font-size:14px}.balloon{width:58px;height:73px}.balloon::before{left:23px}.balloon::after{left:28px;top:80px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.balloon{bottom:30%;transform:none}}
+.gift-garden{padding:0 0 34px}
+    .gift-invitation{text-align:center;font:italic 23px Georgia,serif;color:var(--accent);margin:0 0 23px}
+    .gift-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+    .little-gift{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:280px;padding:16px;border:1px solid var(--line);border-radius:48% 48% 20px 20px;background:linear-gradient(160deg,#fffdf6,var(--gift-wash));color:var(--ink);isolation:isolate}
+    .little-gift::before{content:'';position:absolute;inset:12px;border:1px solid #ffffffb8;border-radius:inherit;pointer-events:none}
+    .little-gift:hover{transform:translateY(-5px);box-shadow:0 13px 32px #7451a812}
+    .little-gift.roses{--gift-wash:#f5e3e8;--gift-box:#e8a6b7;--gift-side:#cf859b;--gift-ribbon:#fff1dc}
+    .little-gift.sunflowers{--gift-wash:#f6edcf;--gift-box:#e8c46b;--gift-side:#c8a147;--gift-ribbon:#f9f4e7}
+    .little-gift.hearts{--gift-wash:#eae0f5;--gift-box:#b499d2;--gift-side:#8e72b3;--gift-ribbon:#ffe1ce}
+    .gift-drawing{display:block;width:100%;max-width:260px}
+    .little-gift svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 12px 10px #6245790c)}
+    .mini-box{fill:var(--gift-box)}.mini-side{fill:var(--gift-side)}.mini-ribbon{fill:var(--gift-ribbon)}
+    .mini-lid{transform-origin:150px 172px;transition:transform .65s cubic-bezier(.22,.8,.22,1),opacity .3s}
+    .mini-surprise{opacity:0;transform:translateY(45px) scale(.5);transform-origin:150px 190px;transition:opacity .4s,transform .75s cubic-bezier(.2,.8,.2,1.2)}
+    .little-gift.is-open .mini-lid{transform:translate(35px,-94px) rotate(22deg);opacity:0}
+    .little-gift.is-open .mini-surprise{opacity:1;transform:none}
+    .little-gift.is-open .mini-spark{animation:miniSpark 2.5s ease-in-out infinite}
+    .gift-tap{position:relative;display:block;margin:0 0 7px;font-size:10px;letter-spacing:1.7px;color:var(--accent-dark);line-height:1.6}
+    .gift-fx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:25}
+    .gift-particle{position:absolute;display:block;width:var(--size);height:var(--size);animation:giftBurst 1.9s cubic-bezier(.16,.64,.28,1) both;filter:drop-shadow(0 4px 3px #7451a81a)}
+    .gift-particle svg{display:block;width:100%;height:100%;overflow:visible}
+    .gift-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    @keyframes giftBurst{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(0)}15%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(var(--scale)) rotate(var(--spin))}}
+    @keyframes miniSpark{0%,100%{opacity:.5;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+    @media(max-width:800px){.gift-trio{gap:13px}.little-gift{min-height:225px;padding:12px}.gift-tap{font-size:9px;letter-spacing:1px}}
+    @media(max-width:600px){.gift-trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.little-gift{min-height:150px;padding:3px;border-radius:45% 45% 13px 13px}.little-gift::before{inset:6px}.gift-tap{font-size:8px;letter-spacing:.7px;margin-bottom:10px}.gift-invitation{font-size:22px;margin-bottom:18px}}
+    @media(prefers-reduced-motion:reduce){.mini-lid,.mini-surprise{transition:none}.gift-particle{animation:none;display:none}.little-gift.is-open .mini-spark{animation:none}}
+  </style>
+</head>
+<body>
+  <noscript><p>¡Feliz cumpleaños, Miriam! 🎂 Activa JavaScript para abrir el regalo y disfrutar las sorpresas.</p></noscript>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-star" aria-hidden="true">✳</span> PARA TI, MI AMOR</div>
+      <button class="music" id="music" aria-pressed="false" aria-label="Reproducir música"><span aria-hidden="true">♫</span><span id="music-label">Activar música</span></button>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="headline">
+        <div class="hero-copy">
+          <p class="eyebrow" id="eyebrow">PARA MI NOVIA, CON TODO MI CARIÑO</p>
+          <h1 id="headline"><span id="intro-name">Miriam,</span><br><span id="headline-middle">hoy toca</span><br><em id="headline-end">celebrarte.</em></h1>
+          <p class="intro" id="intro">Mi amor, hoy quiero llenarte de sonrisas y recordarte lo mucho que te quiero. Preparé esta sorpresa para ti, porque tenerte en mi vida es algo muy bonito.</p>
+          <button class="primary" id="main-action"><span id="main-label">Abrir mi sorpresa</span><span class="arrow" aria-hidden="true">↗</span></button>
+          <p class="tiny-note" id="tiny-note"><span aria-hidden="true">✧</span> Preparada con muchos te quiero y un poquito de magia.</p>
+        </div>
+        <div class="art-panel" id="art-panel">
+          <span class="art-label" id="art-label">Algo bonito viene…</span>
+          <span class="art-label bottom" id="art-label-bottom">Para mi amor ♡</span>
+          <button class="sparkle one" aria-label="Descubrir un mensajito de amor">✧</button>
+          <button class="sparkle two" aria-label="Descubrir otro te quiero">✦</button>
+          <button class="sparkle three" aria-label="Una estrellita con mucho amor">✧</button>
+          <button class="present-button" id="art-action" aria-label="Abrir el regalo de cumpleaños">
+            <svg class="illustration" viewBox="0 0 500 500" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="box-front" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6c9b3"/><stop offset="1" stop-color="#eaa080"/></linearGradient>
+                <linearGradient id="box-side" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#db987d"/><stop offset="1" stop-color="#c7806c"/></linearGradient>
+                <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#bda6df"/><stop offset=".5" stop-color="#9070b8"/><stop offset="1" stop-color="#6c4895"/></linearGradient>
+                <linearGradient id="icing" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff7df"/><stop offset="1" stop-color="#f4dfb9"/></linearGradient>
+                <linearGradient id="cake-body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d1b8e9"/><stop offset="1" stop-color="#a181c0"/></linearGradient>
+                <radialGradient id="flame-glow"><stop stop-color="#ffd080" stop-opacity=".6"/><stop offset="1" stop-color="#ffd080" stop-opacity="0"/></radialGradient>
+              </defs>
+              <ellipse cx="252" cy="389" rx="143" ry="19" fill="#8b6ba4" opacity=".12"/>
+              <g fill="#b69bcf" opacity=".55"><circle cx="111" cy="183" r="4"/><circle cx="391" cy="304" r="4"/><circle cx="359" cy="139" r="3"/><circle cx="123" cy="324" r="3"/></g>
+              <g class="present-art">
+                <path d="M137 235 262 200 369 244 242 284Z" fill="#ffddc6"/>
+                <path d="M137 235 242 276 242 386 137 342Z" fill="url(#box-front)"/>
+                <path d="M242 276 369 236 369 343 242 386Z" fill="url(#box-side)"/>
+                <path d="M128 220 263 180 379 226 242 273Z" fill="#ffdfca"/>
+                <path d="M128 220 242 262 242 286 128 244Z" fill="#f4b99b"/>
+                <path d="M242 262 379 216 379 240 242 286Z" fill="#d99379"/>
+                <path d="M178 204 210 195 325 235 291 246Z" fill="#b89cd6"/>
+                <path d="M292 245 325 234 325 357 292 369Z" fill="url(#ribbon)"/>
+                <path d="M186 241 217 253 217 376 186 363Z" fill="url(#ribbon)"/>
+                <path d="M186 241 320 199 350 211 217 253Z" fill="#c5afe0"/>
+                <path d="M254 211C231 203 175 183 181 151 185 129 222 140 242 168 252 181 255 196 254 211Z" fill="#a88ac9" stroke="#8461a9" stroke-width="2"/>
+                <path d="M251 207C224 182 202 149 189 151 178 160 208 185 251 207Z" fill="#d6c2e9"/>
+                <path d="M254 211C270 176 290 131 315 143 344 160 299 205 254 211Z" fill="#9271b4" stroke="#7c589f" stroke-width="2"/>
+                <path d="M261 204C283 179 306 146 315 150 325 165 294 194 261 204Z" fill="#c1a7db"/>
+                <path d="M248 207C224 215 205 232 199 254L216 248 224 260C226 237 239 226 258 217Z" fill="#ab8bca"/>
+                <path d="M259 207C272 214 292 233 299 255L281 249 273 260C273 241 261 225 252 219Z" fill="#9875ba"/>
+                <ellipse cx="255" cy="212" rx="15" ry="12" fill="#b99cd7" transform="rotate(-12 255 212)"/>
+                <path d="M338 270Q372 261 373 288L370 312" fill="none" stroke="#fff2d9" stroke-width="2"/>
+                <g transform="rotate(10 369 316)"><rect x="341" y="297" width="57" height="43" rx="5" fill="#fff9e9"/><circle cx="368" cy="304" r="2" fill="#d9c8ad"/><path d="M359 320c-9-9-15 4 9 13 24-9 18-22 9-13-4-6-13-6-18 0" fill="#b091cc" transform="translate(0 -3) scale(1 .9)"/></g>
+                <path d="M154 271v45" stroke="#ffe9d8" stroke-width="2" opacity=".5"/>
+              </g>
+              <g class="cake-art">
+                <ellipse cx="250" cy="373" rx="143" ry="28" fill="#d6c4e6"/>
+                <ellipse cx="250" cy="366" rx="143" ry="27" fill="#fffaf0"/>
+                <path d="M139 251v92c0 39 222 39 222 0v-92Z" fill="url(#cake-body)"/>
+                <path d="M139 316c50 26 172 26 222 0v18c-50 26-172 26-222 0Z" fill="#e8d7ef"/>
+                <ellipse cx="250" cy="251" rx="111" ry="32" fill="url(#icing)"/>
+                <path d="M139 251v34c0 19 15 22 20 5v-6c0-8 10-8 10 0v17c0 22 21 22 21 0v-10c0-8 12-8 12 0v2c0 15 18 17 21 0 0-6 12-6 12 2v21c0 20 22 20 22 0v-17c0-8 11-8 11 0v5c0 18 19 18 19 0v-12c0-8 12-8 12 0 0 23 20 22 20 0v-10c0-8 11-8 11 0v4c0 21 31 10 31-1v-34c-34 39-188 43-222 0Z" fill="url(#icing)"/>
+                <g fill="#fff5e5"><circle cx="157" cy="345" r="8"/><circle cx="176" cy="353" r="8"/><circle cx="197" cy="358" r="8"/><circle cx="218" cy="361" r="8"/><circle cx="241" cy="363" r="8"/><circle cx="264" cy="363" r="8"/><circle cx="287" cy="360" r="8"/><circle cx="309" cy="356" r="8"/><circle cx="330" cy="350" r="8"/><circle cx="347" cy="341" r="8"/></g>
+                <g stroke="#b287c6" stroke-width="3" stroke-linecap="round"><path d="m178 241 5 4m91 13 3-5m43-7 5-2m-84-9 3-4"/></g>
+                <g stroke="#e4a38c" stroke-width="3" stroke-linecap="round"><path d="m205 257 5-2m47-23 5 2m73 2 3 3m-109 31 4-3"/></g>
+                <g><rect x="197" y="186" width="12" height="61" rx="3" fill="#f0b19c"/><path d="m198 195 10 6m-10 8 10 6m-10 8 10 6m-10 8 10 6" stroke="#fff0d9" stroke-width="4"/>
+                  <rect x="244" y="165" width="12" height="76" rx="3" fill="#bea3d9"/><path d="m245 173 10 6m-10 8 10 6m-10 8 10 6m-10 8 10 6m-10 8 10 6" stroke="#f7ebff" stroke-width="4"/>
+                  <rect x="291" y="186" width="12" height="61" rx="3" fill="#f0b19c"/><path d="m292 195 10 6m-10 8 10 6m-10 8 10 6m-10 8 10 6" stroke="#fff0d9" stroke-width="4"/></g>
+                <g stroke="#6f536c" stroke-width="2"><path d="M203 187v-7m47-14v-8m47 28v-7"/></g>
+                <g class="flame"><circle cx="203" cy="169" r="28" fill="url(#flame-glow)"/><path d="M203 149c-17 19-12 32 0 32 13 0 17-15 0-32Z" fill="#f3b75c"/><path d="M203 164c-8 10-6 16 0 16s9-7 0-16Z" fill="#fff7cf"/></g>
+                <g class="flame second"><circle cx="250" cy="148" r="31" fill="url(#flame-glow)"/><path d="M250 128c-17 19-12 32 0 32 13 0 17-15 0-32Z" fill="#f3b75c"/><path d="M250 143c-8 10-6 16 0 16s9-7 0-16Z" fill="#fff7cf"/></g>
+                <g class="flame third"><circle cx="297" cy="169" r="28" fill="url(#flame-glow)"/><path d="M297 149c-17 19-12 32 0 32 13 0 17-15 0-32Z" fill="#f3b75c"/><path d="M297 164c-8 10-6 16 0 16s9-7 0-16Z" fill="#fff7cf"/></g>
+                <g class="smoke" stroke="#b7a1c8" stroke-width="2" fill="none"><path d="M203 180q-12-12 0-23t0-20m47 22q-12-12 0-23t0-20m47 64q-12-12 0-23t0-20"/></g>
+                <path d="M171 316v-10m165 4v-9" stroke="#fff" stroke-width="2" opacity=".5"/>
+              </g>
+            </svg>
+          </button>
+          <span class="art-caption" id="art-caption">TOCA EL REGALO. LA MAGIA EMPIEZA AQUÍ.</span>
+        </div>
+      </section>
+      <div class="ribbon-line">UN MONTÓN DE BESOS <span aria-hidden="true">✧</span> Y MUCHOS TE QUIERO</div>
+<section class="gift-garden" aria-label="Tres regalitos con sorpresas">
+        <p class="gift-invitation">Tres regalitos para mi persona favorita. ♡</p>
+        <div class="gift-trio">
+          <button class="little-gift roses" type="button" data-gift="roses" aria-label="Abrir el regalo de rosas" aria-expanded="false"><span class="gift-drawing" aria-hidden="true"></span><span class="gift-tap">ÁBREME ♡</span></button>
+          <button class="little-gift sunflowers" type="button" data-gift="sunflowers" aria-label="Abrir el regalo de girasoles" aria-expanded="false"><span class="gift-drawing" aria-hidden="true"></span><span class="gift-tap">ÁBREME ✧</span></button>
+          <button class="little-gift hearts" type="button" data-gift="hearts" aria-label="Abrir el regalo de corazones" aria-expanded="false"><span class="gift-drawing" aria-hidden="true"></span><span class="gift-tap">ÁBREME ♡</span></button>
+        </div>
+        <p class="gift-sr" id="gift-result" role="status" aria-live="polite"></p>
+      </section>
+      <section class="party" aria-label="Más sorpresas de cumpleaños"><div><h2>Un poquito más de amor.</h2><p id="party-hint">Aquí puedes llenar tu día de flores, soltar corazones y volver a leer cuánto te quiero.</p></div><div class="party-buttons"><button class="soft-button" id="confetti-button">✧ Más confeti</button><button class="soft-button" id="balloon-button">↟ Soltar globos</button><button class="soft-button" id="letter-button">♡ Tu carta</button></div></section>
+    </main>
+    <footer class="footer"><p id="footer-note">Hecho con todo mi amor para Miriam. ♡</p><button id="customize">Personalizar felicitación ↗</button></footer>
+  </div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div class="gift-fx" aria-hidden="true"></div>
+  <div id="balloons" aria-label="Globos de cumpleaños"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="letter" aria-labelledby="letter-title"><div class="dialog-inner"><button class="close-dialog" data-close aria-label="Cerrar carta">×</button><span class="letter-star" aria-hidden="true">✧</span><p class="eyebrow">UNA CARTA PARA MI AMOR</p><h2 id="letter-title">Para Miriam, mi amor:</h2><p class="letter-message" id="letter-message"></p><p class="signature" id="signature">Con todo mi amor ♡</p></div></dialog>
+  <dialog id="maker" aria-labelledby="maker-title"><div class="dialog-inner"><button class="close-dialog" data-close aria-label="Cerrar personalización">×</button><span class="letter-star" aria-hidden="true">✳</span><h2 id="maker-title">Hazla tuya.</h2><p class="maker-description">Cambia el nombre y escribe algo bonito. Puedes guardar la felicitación como un archivo o compartir su enlace cuando esté publicada.</p><form id="maker-form"><label class="field">¿Para quién es?<input id="maker-name" maxlength="50" required autocomplete="off"></label><label class="field">Tu dedicatoria<textarea id="maker-message" maxlength="2400" required></textarea></label><label class="field">¿De parte de quién? (opcional)<input id="maker-from" maxlength="60" placeholder="Con todo mi amor ♡" autocomplete="off"></label><div class="maker-actions"><button class="primary" type="submit">Ver mis cambios <span aria-hidden="true">↗</span></button><button class="soft-button" id="download" type="button">↓ Guardar HTML</button></div></form><div class="share-area"><p class="share-help" id="share-help"></p><label class="field" id="url-field" hidden>Enlace personalizado<input id="share-url" readonly aria-label="Enlace de la felicitación"></label><div class="maker-actions" id="share-actions" hidden><button class="soft-button" id="copy-link">Copiar enlace</button><button class="soft-button" id="share-link">Compartir</button></div><p class="share-help">El nombre y la dedicatoria forman parte del enlace; cualquier persona que lo reciba podrá leerlos.</p></div></div></dialog>
+  <script id="greeting-data" type="application/json">{"name":"Miriam","from":"","message":"¡Feliz cumpleaños, Miriam, mi amor! 🎂❤️\n\nHoy quiero recordarte algo que me gusta mucho decirte: te quiero muchísimo. Qué bonito poder llamarte mi novia y tener una razón más para celebrar esa sonrisa tuya que tanto me gusta.\n\nEsta pequeña sorpresa es para ti, para consentirte un ratito y recordarte lo especial que eres para mí. Si pudiera guardar un abrazo en esta carta, te mandaría uno de esos largos, acompañadito de muchos besos y de un «te quiero» bien cerquita.\n\nMe encanta que seas parte de mi vida. Quiero seguir conociéndote, escucharte, reír contigo y compartir esas cosas sencillas que se vuelven bonitas cuando estoy a tu lado. Ojalá hoy te sobren los abrazos, las sorpresas lindas y los momentos que te hagan sonreír.\n\nDeseo que este nuevo año te traiga salud, tranquilidad, sueños cumplidos y muchas razones para sentirte feliz. Que encuentres tiempo para lo que disfrutas y que no se te olvide todo lo lindo que hay en ti. Yo quiero acompañarte, celebrar tus alegrías y echarte porras en cada pasito.\n\nPide un deseo, mi amor. Yo hoy deseo verte sonreír y que te sientas tan querida como lo eres. Ojalá esta sorpresita te saque una sonrisa y te haga sentir un poquito de todo el cariño que te tengo.\n\nDisfruta muchísimo tu cumpleaños, mi niña bonita. Te quiero mucho, Miriam. Gracias por ser tú y por hacer mi vida más bonita. 💖"}</script>
+  <script>
+  (() => {
+    'use strict';
+    const $ = selector => document.querySelector(selector);
+    const all = selector => Array.from(document.querySelectorAll(selector));
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const defaults = JSON.parse($('#greeting-data').textContent);
+    let config = {...defaults}, stage = 0, toastTimer, balloonTimers = new Set();
+    function readConfig() {
+      const p = new URLSearchParams(location.hash.slice(1));
+      config = {
+        name: (p.get('n') || defaults.name).trim().slice(0,50) || defaults.name,
+        message: (p.get('m') || defaults.message).trim().slice(0,2400) || defaults.message,
+        from: (p.get('de') || defaults.from || '').trim().slice(0,60)
+      };
+    }
+    function paintConfig() {
+      document.title = `Felicidades ${config.name}, mi amor ♡`;
+      $('meta[property="og:title"]').content = `Felicidades ${config.name}, mi amor 🎂`;
+      $('#intro-name').textContent = stage ? '¡Feliz' : `${config.name},`;
+      $('#headline-end').textContent = stage ? `${config.name}!` : 'celebrarte.';
+      $('#letter-title').textContent = `Para ${config.name}, mi amor:`;
+      $('#letter-message').textContent = config.message;
+      $('#signature').textContent = config.from ? `Con todo mi amor, ${config.from} ♡` : 'Con todo mi amor ♡';
+      $('#footer-note').textContent = `Hecho con todo mi amor para ${config.name}. ♡`;
+    }
+    function toast(message) {
+      clearTimeout(toastTimer);
+      let makerStatus=$('#maker-status');
+      if(!makerStatus){makerStatus=document.createElement('p');makerStatus.id='maker-status';makerStatus.setAttribute('role','status');makerStatus.setAttribute('aria-live','polite');$('#maker-form').appendChild(makerStatus);}
+      makerStatus.textContent=$('#maker').open?message:'';
+      $('#toast').textContent = message;
+      $('#toast').classList.add('show');
+      toastTimer = setTimeout(() => $('#toast').classList.remove('show'), 3600);
+    }
+
+    // Confeti decorativo: se detiene cuando no quedan partículas.
+    const canvas = $('#confetti'), ctx = canvas.getContext('2d');
+    let particles = [], frame = 0, last = 0, W = 0, H = 0;
+    const colors = ['#b197cf','#f0b493','#e3c974','#92b5a5','#f1a6b0','#83649e'];
+    function resizeCanvas() {
+      W = innerWidth; H = innerHeight;
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = Math.round(W*dpr); canvas.height = Math.round(H*dpr);
+      if(ctx) ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+    function confetti(x = innerWidth*.5, y = innerHeight*.35, count = 95) {
+      if(!ctx || reduced || document.hidden) return;
+      for(let i=0;i<count;i++) {
+        const a = Math.random()*Math.PI*2, speed = 2+Math.random()*7;
+        particles.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed-4,r:Math.random()*Math.PI,s:4+Math.random()*5,life:100+Math.random()*70,color:colors[i%colors.length]});
+      }
+      particles = particles.slice(-260);
+      if(!frame) {last=0; frame=requestAnimationFrame(drawConfetti);}
+    }
+    function drawConfetti(t) {
+      const step = Math.min((t-(last||t))/16.67,2) || 1; last=t;
+      ctx.clearRect(0,0,W,H);
+      particles = particles.filter(p => p.life>0 && p.y<H+30);
+      for(const p of particles) {
+        p.x+=p.vx*step; p.y+=p.vy*step; p.vy+=.095*step; p.vx*=Math.pow(.994,step); p.r+=.055*step; p.life-=step;
+        ctx.save();ctx.globalAlpha=Math.min(1,p.life/24);ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.color;ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.52);ctx.restore();
+      }
+      frame=particles.length?requestAnimationFrame(drawConfetti):0;
+    }
+    addEventListener('resize',resizeCanvas); resizeCanvas();
+
+    function openGift() {
+      if(stage) return;
+      stage=1;
+      $('#art-panel').classList.add('opened');
+      $('#headline-middle').textContent='cumpleaños,';
+      $('#eyebrow').textContent='HOY CELEBRO A MI PERSONA FAVORITA';
+      $('#intro').textContent='Feliz cumpleaños, mi amor. Te quiero muchísimo y deseo que este nuevo año te regale cosas tan bonitas como tú. Cierra los ojos y pide un deseo; yo hoy pido verte feliz.';
+      $('#main-label').textContent='Pedir un deseo y soplar';
+      $('#art-label').textContent='Pide un deseo…';
+      $('#art-label-bottom').textContent='Te quiero mucho ♡';
+      $('#art-caption').textContent='TOCA EL PASTEL PARA APAGAR LAS VELITAS';
+      $('#art-action').setAttribute('aria-label','Pedir un deseo y apagar las velitas del pastel');
+      $('#tiny-note').textContent='✧ Toca el pastel cuando tengas listo tu deseo.';
+      paintConfig();confetti();
+    }
+    function blowCandles() {
+      stage=2;
+      $('#art-panel').classList.add('blown');
+      $('#main-label').textContent='Leer mi carta';
+      $('#art-label').textContent='Tu deseo va en camino.';
+      $('#art-label-bottom').textContent='Mi lugar bonito eres tú ♡';
+      $('#art-caption').textContent='QUE LA VIDA TE SORPRENDA BONITO';
+      $('#art-action').setAttribute('aria-label','Volver a encender las velitas para pedir otro deseo');
+      $('#tiny-note').textContent='♡ Hay una carta llena de te quiero esperando por ti.';
+      confetti(innerWidth*.5,innerHeight*.4,150);releaseBalloons(8);
+      toast(`¡Que se te cumpla, mi amor! Te quiero mucho, ${config.name}. ♡`);
+    }
+    $('#main-action').addEventListener('click',()=>{if(!stage)openGift();else if(stage===1)blowCandles();else $('#letter').showModal();});
+    $('#art-action').addEventListener('click',()=>{
+      if(!stage)openGift();else if(stage===1)blowCandles();else {
+        stage=1;$('#art-panel').classList.remove('blown');$('#main-label').textContent='Pedir otro deseo y soplar';
+        $('#art-label').textContent='Siempre cabe otro deseo.';$('#art-caption').textContent='TOCA EL PASTEL PARA APAGAR LAS VELITAS';
+        $('#art-action').setAttribute('aria-label','Pedir otro deseo y apagar las velitas');
+        $('#tiny-note').textContent='✧ Toca el pastel cuando tengas listo tu deseo.';
+        toast('Otro deseo para ti y otro besito de mi parte. ♡');
+      }
+    });
+
+// Tres cajas: al abrirse dejan una sorpresa ilustrada y sueltan flores/corazones.
+    (()=>{
+      const NS='http://www.w3.org/2000/svg';
+      const giftButtons=Array.from(document.querySelectorAll('[data-gift]'));
+      const heartColors=['#e77d9b','#b89bd5','#edb55f','#83b6a3','#86acd1','#db8eae'];
+      const wrap=content=>`<svg xmlns="${NS}" viewBox="0 0 100 100" aria-hidden="true">${content}</svg>`;
+      const heart=color=>`<path d="M50 86C30 72 8 55 8 33 8 9 39 6 50 26 61 6 92 9 92 33 92 55 70 72 50 86Z" fill="${color}"/><path d="M24 22q11-8 19 3" fill="none" stroke="#fff" stroke-width="4" opacity=".35" stroke-linecap="round"/>`;
+      const rose=(color='#d77796')=>`<g><path d="M51 60v37m0-16q-22-24-32-10 10 17 32 10m0 10q20-23 32-11-7 17-32 11" fill="#81a58a" stroke="#658c73" stroke-width="3" stroke-linecap="round"/><path d="M50 11C17 9 8 35 24 54 29 73 57 75 69 62 91 54 92 31 75 24 70 14 61 9 50 11Z" fill="${color}"/><path d="M29 50c-6-18 9-32 26-28 19 3 23 23 7 32-13 8-26-7-18-16 6-7 17-1 13 7m-33 9q25 15 46-4M52 12q-10 6-14 15m40 0q-5 3-8 8" fill="none" stroke="#9f4665" stroke-width="3" stroke-linecap="round"/><path d="M24 37q1-10 12-15" fill="none" stroke="#f5b6ca" stroke-width="4" stroke-linecap="round"/></g>`;
+      const sunflower=()=>`<g><path d="M50 57v40m0-17q-20-23-29-8 10 15 29 8m0 9q19-23 30-10-9 15-30 10" fill="#8ba57c" stroke="#6c8c5d" stroke-width="3"/>${Array.from({length:12},(_,i)=>`<ellipse cx="50" cy="22" rx="8" ry="19" fill="${i%2?'#f1bf45':'#e8a936'}" transform="rotate(${i*30} 50 43)"/>`).join('')}<circle cx="50" cy="43" r="19" fill="#79503d"/><circle cx="50" cy="43" r="15" fill="#976744"/>${Array.from({length:12},(_,i)=>{const a=i*2.4,r=Math.sqrt(i)*3;return `<circle cx="${50+Math.cos(a)*r}" cy="${43+Math.sin(a)*r}" r="1.4" fill="#d0a05b"/>`;}).join('')}</g>`;
+      const bouquet=kind=>{
+        const flower=kind==='roses'?rose():sunflower();
+        return `<path d="m150 224-40-110m40 110 45-110m-45 110V93" fill="none" stroke="#7c9d7d" stroke-width="3"/><path d="m104 153 45 77 49-77-18 67-29 26-28-24Z" fill="#fff4e4" stroke="#ead9bd" stroke-width="1"/><g transform="translate(56 43) rotate(-21 50 90) scale(.85)">${flower}</g><g transform="translate(168 44) rotate(22 0 90) scale(.85)">${flower}</g><g transform="translate(107 17) scale(.88)">${flower}</g><path d="m127 219 47-1-20 10Z" fill="#b699cf"/><path d="m149 225-20 11 2-13m23 2 20 10-5-14" fill="#b699cf"/>`;
+      };
+      const heartsSurprise=()=>`${heartColors.map((c,i)=>{const x=[102,158,72,187,126,160][i],y=[69,54,114,113,127,154][i],s=[.48,.45,.38,.39,.47,.35][i];return `<g transform="translate(${x} ${y}) rotate(${i%2?14:-15} 20 20) scale(${s})">${heart(c)}</g>`;}).join('')}<path d="M118 145q10 52 32 77m35-69q-10 44-35 69m-40-92q12 56 40 92" stroke="#bea9cd" fill="none" stroke-width="1.5"/>`;
+      const box=()=>`<ellipse cx="150" cy="252" rx="73" ry="11" fill="#72518e" opacity=".1"/><path class="mini-box" d="M82 171h136v70q-68 20-136 0Z"/><path class="mini-side" d="M193 171h25v70l-25 6Z"/><path class="mini-ribbon" d="M139 173h23v80l-23-1Z"/><g class="mini-lid"><path class="mini-box" d="M75 156h150v26H75Z"/><path class="mini-side" d="M193 156h32v26h-32Z"/><path class="mini-ribbon" d="M136 156h28v26h-28Z"/><path class="mini-ribbon" d="M150 156c-35-1-56-22-44-32 13-9 34 9 44 32m0 0c35-1 56-22 44-32-13-9-34 9-44 32" stroke="#ffffff77" stroke-width="1.5"/><ellipse class="mini-ribbon" cx="150" cy="156" rx="11" ry="8"/></g>`;
+      const makeGift=kind=>`<svg xmlns="${NS}" viewBox="0 0 300 290" focusable="false"><g fill="#b79bcc" opacity=".65" class="mini-spark"><path d="m52 104 3 8 8 3-8 3-3 8-3-8-8-3 8-3Zm184-21 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/><circle cx="79" cy="66" r="2.5"/><circle cx="235" cy="151" r="2"/></g><g class="mini-surprise">${kind==='hearts'?heartsSurprise():bouquet(kind)}</g>${box()}</svg>`;
+      const fx=document.querySelector('.gift-fx');
+      const timers=new Set();
+      const clearEffects=()=>{fx.replaceChildren();timers.forEach(clearTimeout);timers.clear();};
+      const burst=(kind,rect)=>{
+        if(reduced||document.hidden)return;
+        const x=rect.left+rect.width/2,y=rect.top+rect.height*.43;
+        for(let i=0;i<15;i++){
+          if(fx.childElementCount>=60)break;
+          const p=document.createElement('span');p.className='gift-particle';
+          p.innerHTML=wrap(kind==='roses'?rose(i%2?'#e597ac':'#d77796'):kind==='sunflowers'?sunflower():heart(heartColors[i%heartColors.length]));
+          p.style.left=`${x}px`;p.style.top=`${y}px`;p.style.setProperty('--size',`${25+Math.random()*25}px`);
+          p.style.setProperty('--dx',`${(Math.random()-.5)*Math.min(innerWidth*.85,550)}px`);p.style.setProperty('--dy',`${-70-Math.random()*230}px`);
+          p.style.setProperty('--spin',`${(Math.random()-.5)*110}deg`);p.style.setProperty('--scale',`${.65+Math.random()*.65}`);fx.appendChild(p);
+          const timer=setTimeout(()=>{p.remove();timers.delete(timer);},2100);timers.add(timer);
+        }
+      };
+      const labels={roses:['rosas','Un ramo de rosas para mi amor. Te quiero mucho. ♡'],sunflowers:['girasoles','Girasoles para quien ilumina mis días. Te quiero, mi amor. 🌻'],hearts:['corazones de colores','Cada corazón dice lo mismo: te quiero muchísimo, mi amor. ♡']};
+      giftButtons.forEach(button=>{
+        const kind=button.dataset.gift;button.querySelector('.gift-drawing').innerHTML=makeGift(kind);
+        button.addEventListener('click',()=>{
+          button.classList.add('is-open');button.setAttribute('aria-expanded','true');
+          button.setAttribute('aria-label',`Volver a soltar ${labels[kind][0]}`);
+          button.querySelector('.gift-tap').textContent='OTRA VEZ ♡';
+          document.querySelector('#gift-result').textContent=labels[kind][1];
+          const rect=button.getBoundingClientRect();burst(kind,rect);
+          if(typeof confetti==='function')confetti(rect.left+rect.width/2,rect.top+rect.height*.4,18);
+        });
+      });
+      document.addEventListener('visibilitychange',()=>{if(document.hidden)clearEffects();});
+    })();
+
+    const starMessages=['Te quiero muchísimo, mi amor. ♡','Tu sonrisa es de mis cosas favoritas. ✨','Qué bonito tenerte en mi vida. Te mando un beso. 💖'];
+    all('.sparkle').forEach((button,index)=>button.addEventListener('click',()=>{const r=button.getBoundingClientRect();confetti(r.x+r.width/2,r.y+r.height/2,35);toast(starMessages[index]);}));
+
+    function releaseBalloons(count=10) {
+      if(document.hidden)return;
+      $('#party-hint').textContent='¡Atrápalos! Toca los globos antes de que se escapen. Cada uno guarda un te quiero.';
+      const holder=$('#balloons');
+      for(let i=0;i<count;i++) {
+        if(holder.childElementCount>=18)break;
+        const b=document.createElement('button'),color=colors[i%colors.length];
+        b.className='balloon';b.setAttribute('aria-label','Reventar globo y descubrir un deseo');
+        b.style.setProperty('--balloon-color',color);b.style.left=`${4+Math.random()*79}%`;
+        b.style.setProperty('--duration',`${9+Math.random()*5}s`);b.style.setProperty('--drift',`${Math.random()*100-50}px`);
+        if(reduced)b.style.bottom=`${12+Math.random()*58}%`;
+        holder.appendChild(b);
+        const timer=setTimeout(()=>{b.remove();balloonTimers.delete(timer);},15000);balloonTimers.add(timer);
+        b.addEventListener('click',()=>{const r=b.getBoundingClientRect();confetti(r.x+r.width/2,r.y+r.height/2,24);b.remove();clearTimeout(timer);balloonTimers.delete(timer);toast(starMessages[Math.floor(Math.random()*starMessages.length)]);});
+      }
+    }
+    $('#confetti-button').addEventListener('click',()=>{confetti();if(reduced)toast('Una lluvia de buenos deseos para ti. ✨');});
+    $('#balloon-button').addEventListener('click',()=>releaseBalloons());
+    $('#letter-button').addEventListener('click',()=>$('#letter').showModal());
+
+    // Tonadita instrumental original. Un único botón, sin archivos ni reproductores externos.
+    let musicAudio=null,musicOn=false,musicWanted=true,musicTimer=0,musicGeneration=0;
+    const musicVoices=new Set();
+    const originalMelody=[[72,0,1],[76,1,1],[79,2,1.5],[76,3.5,.5],[74,4,1],[77,5,1],[81,6,2],[79,8,1],[76,9,1],[74,10,1],[72,11,1],[69,12,1.5],[74,13.5,.5],[72,14,2]];
+    function updateMusicButton(){
+      $('#music').setAttribute('aria-pressed',String(musicOn));
+      $('#music').setAttribute('aria-label',musicOn?'Pausar música':'Activar música');
+      $('#music-label').textContent=musicOn?'Pausar música':'Activar música';
+    }
+    function clearMusicVoices(){
+      clearTimeout(musicTimer);musicTimer=0;
+      musicVoices.forEach(voice=>{try{voice.stop();}catch{}});
+      musicVoices.clear();
+    }
+    function instrumentNote(hz,duration,delay=0){
+      if(!musicOn||!musicWanted||!musicAudio||musicAudio.state!=='running'||document.hidden)return;
+      const oscillator=musicAudio.createOscillator(),gain=musicAudio.createGain(),time=musicAudio.currentTime+delay;
+      oscillator.type='sine';oscillator.frequency.value=hz;
+      gain.gain.setValueAtTime(0,time);gain.gain.linearRampToValueAtTime(.055,time+.015);gain.gain.exponentialRampToValueAtTime(.001,time+duration);
+      oscillator.connect(gain);gain.connect(musicAudio.destination);
+      musicVoices.add(oscillator);
+      oscillator.onended=()=>{musicVoices.delete(oscillator);oscillator.disconnect();gain.disconnect();};
+      oscillator.start(time);oscillator.stop(time+duration+.03);
+    }
+    function scheduleOriginalMusic(request){
+      if(request!==musicGeneration||!musicOn||!musicWanted||document.hidden)return;
+      clearTimeout(musicTimer);
+      originalMelody.forEach(([note,beat,length])=>instrumentNote(440*2**((note-69)/12),length*.34,beat*.38));
+      [48,53,55,48].forEach((note,index)=>instrumentNote(440*2**((note-69)/12),1.3,index*1.52));
+      musicTimer=setTimeout(()=>scheduleOriginalMusic(request),6400);
+    }
+    async function startOriginalMusic(fromButton=false){
+      if(!musicWanted||musicOn||document.hidden)return;
+      const request=++musicGeneration;
+      try{
+        const AudioContextType=window.AudioContext||window.webkitAudioContext;
+        if(!AudioContextType){if(fromButton)toast('Este navegador no permite reproducir la tonadita.');return;}
+        if(!musicAudio||musicAudio.state==='closed')musicAudio=new AudioContextType();
+        await musicAudio.resume();
+        // Una promesa antigua nunca inicia otro loop ni revierte una pausa reciente.
+        if(request!==musicGeneration||!musicWanted||document.hidden||musicAudio.state!=='running')return;
+        clearMusicVoices();musicOn=true;updateMusicButton();scheduleOriginalMusic(request);
+      }catch{
+        if(request!==musicGeneration)return;
+        musicOn=false;updateMusicButton();
+        if(fromButton)toast('Toca el botón de música para intentarlo otra vez.');
+      }
+    }
+    function pauseOriginalMusic(manual=true){
+      ++musicGeneration;
+      if(manual)musicWanted=false;
+      musicOn=false;clearMusicVoices();updateMusicButton();
+    }
+    $('#music').addEventListener('click',()=>{
+      if(musicOn){pauseOriginalMusic();return;}
+      musicWanted=true;void startOriginalMusic(true);
+    });
+    function recoverOriginalMusic(event){
+      if(event.target.closest('#music')||event.target.closest('#maker'))return;
+      if(musicWanted&&!musicOn)void startOriginalMusic();
+    }
+    document.addEventListener('click',recoverOriginalMusic);
+    document.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' ')recoverOriginalMusic(event);});
+    document.addEventListener('visibilitychange',()=>{
+      if(document.hidden){
+        pauseOriginalMusic(false);
+        if(frame)cancelAnimationFrame(frame);frame=0;particles=[];if(ctx)ctx.clearRect(0,0,W,H);
+        $('#balloons').replaceChildren();balloonTimers.forEach(clearTimeout);balloonTimers.clear();
+      }else if(musicWanted){void startOriginalMusic();}
+    });
+    updateMusicButton();
+    void startOriginalMusic();
+
+
+    // Creador: funciona en GitHub Pages y como HTML descargado.
+    function formConfig(){return {name:$('#maker-name').value.trim().slice(0,50)||defaults.name,message:$('#maker-message').value.trim().slice(0,2400)||defaults.message,from:$('#maker-from').value.trim().slice(0,60)};}
+    function greetingURL(data=config){const url=new URL(location.href);url.searchParams.delete('crear');url.hash=new URLSearchParams({n:data.name,m:data.message,de:data.from}).toString();return url.href;}
+    function sharePreview() {
+      const local=!/^https?:$/.test(location.protocol)||['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+      $('#share-help').textContent=local?'Estás viendo el archivo en tu equipo. Usa «Guardar HTML» para enviarlo como archivo; el enlace se podrá compartir cuando subas la página a GitHub Pages.':'Guarda tus cambios con «Ver mis cambios» y después copia o comparte este enlace.';
+      $('#url-field').hidden=local;$('#share-actions').hidden=local;$('#share-url').value=greetingURL();
+    }
+    function openMaker(){ $('#maker-name').value=config.name;$('#maker-message').value=config.message;$('#maker-from').value=config.from;sharePreview();$('#maker').showModal(); }
+    $('#customize').addEventListener('click',openMaker);
+    $('#maker-form').addEventListener('submit',e=>{e.preventDefault();config=formConfig();const url=greetingURL();try{history.replaceState(null,'',url);}catch{}paintConfig();sharePreview();$('#maker').close();toast(`Listo: una felicitación para ${config.name}. ♡`);});
+    all('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
+    all('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}}));
+    $('#copy-link').addEventListener('click',async()=>{const url=greetingURL(formConfig());$('#share-url').value=url;try{await navigator.clipboard.writeText(url);toast('Enlace copiado. Ya puedes enviarlo. ♡');}catch{$('#share-url').focus();$('#share-url').select();toast('Seleccioné el enlace para que puedas copiarlo.');}});
+    $('#share-link').addEventListener('click',async()=>{const data=formConfig();if(!navigator.share){$('#copy-link').click();return;}try{await navigator.share({title:`Una sorpresa para ${data.name} 🎂`,text:'Mi amor, te preparé una sorpresa. Te quiero muchísimo. ♡',url:greetingURL(data)});}catch(e){if(e.name!=='AbortError')toast('Puedes usar «Copiar enlace» para enviarlo.');}});
+    $('#download').addEventListener('click',()=>{
+      if(!$('#maker-form').reportValidity())return;
+      const data=formConfig();
+      // Plantilla original intacta: el archivo exportado empieza con su regalo cerrado.
+      const doc=new DOMParser().parseFromString(originalHTML,'text/html');
+      doc.querySelector('#greeting-data').textContent=JSON.stringify(data).replace(/</g,'\\u003c');
+      doc.title=`${data.name}, hoy toca celebrarte ✨`;
+      doc.querySelector('#intro-name').textContent=`${data.name},`;
+      doc.querySelector('#footer-note').textContent=`Hecho con todo mi amor para ${data.name}. ♡`;
+      doc.querySelector('meta[property="og:title"]').content=`${data.name}, hay una sorpresa para ti 🎂`;
+      const blob=new Blob(['<!doctype html>\n'+doc.documentElement.outerHTML],{type:'text/html;charset=utf-8'});
+      const link=document.createElement('a'),url=URL.createObjectURL(blob);
+      link.href=url;link.download=`Feliz-cumpleanos-${data.name.replace(/[^\p{L}\p{N}_-]/gu,'-')||'sorpresa'}.html`;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+      toast('Tu felicitación está lista para guardar y enviar. 🎂');
+    });
+    const originalHTML=document.documentElement.outerHTML;
+    readConfig();paintConfig();
+    addEventListener('hashchange',()=>{readConfig();paintConfig();});
+    if(new URLSearchParams(location.search).has('crear'))openMaker();
+  })();
+  </script>
+</body>
+</html>
